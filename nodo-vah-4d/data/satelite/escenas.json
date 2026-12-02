@@ -1,5 +1,5 @@
 {
-"generado": "2026-11-26T22:29:33+00:00",
+"generado": "2026-12-02T11:55:45+00:00",
 "tile": "MGRS-13RFJ",
 "criterios": {
 "nubes_tile_max": 40,
@@ -17,22 +17,6 @@
 },
 "lluvia_fuente": "Open-Meteo (ERA5/ERA5-Land reanálisis; días recientes con modelo), punto 25.56,-103.50",
 "escenas": [
-{
-"id": "S2C_13RFJ_20251127_0_L2A",
-"fecha": "2025-11-27",
-"tile": "MGRS-13RFJ",
-"nubes_tile_pct": 19.0,
-"miniatura": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/R/FJ/2025/11/S2C_13RFJ_20251127_0_L2A/preview.jpg",
-"color_real_cog": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/R/FJ/2025/11/S2C_13RFJ_20251127_0_L2A/TCI.tif",
-"stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_13RFJ_20251127_0_L2A",
-"lluvia_mm_3d": 0.7,
-"lluvia_mm_7d": 0.7,
-"lluvia_mm_dia": 0.0,
-"claro_aoi_pct": 100.0,
-"uso": "seca",
-"ndmi_mediana_ciudad": -0.0194,
-"rol": "historia"
-},
 {
 "id": "S2C_13RFJ_20251207_0_L2A",
 "fecha": "2025-12-07",
@@ -827,7 +811,7 @@
 "claro_aoi_pct": 100.0,
 "uso": "sin_lluvia_reciente",
 "ndmi_mediana_ciudad": -0.0209,
-"rol": "reciente"
+"rol": "historia"
 },
 {
 "id": "S2C_13RFJ_20261023_0_L2A",
@@ -906,6 +890,21 @@
 "uso": "seca",
 "ndmi_mediana_ciudad": -0.0062,
 "rol": "reciente"
+},
+{
+"id": "S2B_13RFJ_20261127_0_L2A",
+"fecha": "2026-11-27",
+"tile": "MGRS-13RFJ",
+"nubes_tile_pct": 37.7,
+"miniatura": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/R/FJ/2026/11/S2B_13RFJ_20261127_0_L2A/preview.jpg",
+"color_real_cog": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/R/FJ/2026/11/S2B_13RFJ_20261127_0_L2A/TCI.tif",
+"stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_13RFJ_20261127_0_L2A",
+"lluvia_mm_3d": 2.3,
+"lluvia_mm_7d": 2.3,
+"lluvia_mm_dia": 0.0,
+"claro_aoi_pct": 60.7,
+"uso": "omitida",
+"motivo": "nubes/sombras sobre la ciudad"
 }
 ]
 }
