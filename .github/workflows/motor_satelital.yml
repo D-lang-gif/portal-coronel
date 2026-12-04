@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "motor-satelital[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add nodo-vah-4d/data/satelite satelite/motor/estado/seguimiento.json satelite/motor/cache/osm_gp.json
+          git add nodo-vah-4d/data/satelite satelite/motor/estado satelite/motor/cache
           # el motor no reescribe un archivo si solo cambiaría la hora de generación
           if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
           git commit -m "Motor satelital: corrida $(date -u +%F)"
