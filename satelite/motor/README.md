@@ -80,3 +80,21 @@ y a mano (`workflow_dispatch`); solo hace commit si cambian las salidas.
 - Colectores y emisor del visor son trazos referenciales; la distancia es orientativa.
 - Credenciales futuras (Copernicus, NASA Earthdata): solo como GitHub Secrets. Sin datos personales en salidas.
 - Hundimientos (Sentinel-1 InSAR): ver `INSAR_LEEME.md`.
+
+## Novedades v1.1.0 (2026-12-04)
+
+- **Escenas parcialmente nubladas sí sirven**: la máscara SCL (nube, sombra, cirro, orillas) se aplica por píxel y una escena
+  se usa si queda ≥ 35 % del área útil (antes ≥ 70 % y tile < 40 % de nubes). El filtro de «ciudad entera húmeda» (mediana urbana
+  > mediana anual + 0.04) ahora solo cuenta como lluvia si además cayó > 1 mm en 7 días; sin lluvia, el z por escena ya quita
+  el cambio de temporada (ese filtro descartaba las escenas de fines de noviembre y diciembre).
+- **NDVI** con B08/B04 de 10 m promediados a la rejilla de 20 m; **NDMI** con B8A/B11 a 20 m.
+- **Landsat 8/9** (Planetary Computer, 30 m remuestreado a 20 m, máscara QA_PIXEL) como pasadas extra: más revisita. Se marca `sensor` en `escenas.json`
+  y `sensores` en cada zona. Si falla, el motor sigue con Sentinel-2.
+- **Sentinel-1 RTC** (radar, sin nubes): `radar` en cada zona = VV (dB) de la última pasada contra la mediana de las previas. Solo apoyo.
+- **Confirmación en 2 pasadas**: cada zona trae `confirmacion` («por confirmar (1 pasada)» o «confirmada en ≥ 2 pasadas»); confianza «alta» pide ≥ 3 pasadas.
+- **Por zona**: `lat`, `lon` (6 decimales), polígono, `calle_cercana`, `primera_vez_visto`, `ultima_vez_visto` y `estado`
+  (`activa` si sigue húmeda en la escena más reciente; `seca-posible reparación` si ya no).
+- **Área 2: Lerdo** (`lerdo.py`): buffer de 500 m alrededor de 25.5588, -103.5462 (estimación, sin coordenadas públicas de Conagua)
+  + corredor de 300 m del canal Santa Rosa–Tlahualilo (8 km al norte del inicio). Salida: `zonas_humedad_lerdo.geojson`; estado en
+  `estado/seguimiento_lerdo.json`; caché OSM en `cache/osm_lerdo.json`. Sin máscara de uso de suelo: el riego agrícola también moja el suelo.
+- **Alertas**: `alertas.json` lista las zonas nuevas (y las que dejaron de verse) desde la corrida anterior, con fecha y coordenadas; conserva un historial.
