@@ -7,3 +7,4 @@ pystac==1.15.2
 pystac-client==0.9.1
 requests==2.34.2
 matplotlib==3.11.2
+planetary-computer==1.0.0

@@ -31,7 +31,7 @@ from shapely.strtree import STRtree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import osm_cache  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.abspath(os.path.join(AQUI, "..", ".."))
 SALIDA = os.path.join(RAIZ, "nodo-vah-4d", "data", "satelite")
@@ -51,8 +51,8 @@ CFG = {
     "punto_lluvia": [25.56, -103.50],              # centro de Gómez Palacio para Open-Meteo
     "meses_secos": [11, 12, 1, 2, 3, 4, 5],        # igual que Pulso: fuera de lluvias (jun-oct)
     "ventana_dias": 365,                           # último año (igual que Pulso)
-    "nubes_tile_max": 40,                          # eo:cloud_cover del tile (filtro grueso)
-    "claro_aoi_min": 0.70,                         # >= 70 % de píxeles urbanos útiles (SCL 4,5,6)
+    "nubes_tile_max": 90,                          # eo:cloud_cover del tile (filtro muy grueso: la máscara SCL por píxel hace el trabajo fino)
+    "claro_aoi_min": 0.35,                         # >= 35 % de píxeles urbanos útiles (SCL 4,5,6): escenas parcialmente nubladas SÍ sirven
     "scl_validos": [4, 5, 6],                      # igual que Pulso
     "dias_recientes": 45,                          # Pulso: «nueva» = anómala en los últimos 45 días
     "delta_ndmi_lluvia": 0.04,                     # Pulso usa +0.03 sobre NDMI sin corregir offset BOA (-1000); en NDMI físico equivale a ~+0.04
@@ -61,6 +61,8 @@ CFG = {
     "historia_max_nueva": 0.20,                    # Pulso: < 20 % de su historia
     "lluvia_3d_max": 2.0, "lluvia_7d_max": 5.0,    # mm: escena «tras lluvia» si se rebasa
     "persistencia_min": 0.6,                       # igual que Pulso
+    "confirmar_pasadas": 2,                        # una zona se confirma con >= 2 pasadas consecutivas; «alta» pide >= 3
+    "usar_landsat": True, "usar_radar": True,      # Landsat 8/9 (más revisita) y Sentinel-1 (apoyo sin nubes) vía Planetary Computer
     "ndvi_max": 0.35,                              # igual que Pulso: descarta vegetación densa
     "min_pixeles": 4,                              # píxeles de 20 m (1,600 m²)
     "buffer_mascara_m": 20,                        # parques, cultivos, agua (OSM) + 20 m
@@ -68,7 +70,7 @@ CFG = {
     "union_m": 60, "iou_min": 0.10, "corridas_para_retirar": 3,
 }
 # Modo estricto (menos zonas, más seguras): MOTOR_MODO=estricto o --modo estricto
-ESTRICTO = {"z_nueva": 3.0, "z_cronica": 2.5, "persistencia_min": 0.8, "min_pixeles": 6, "claro_aoi_min": 0.85,
+ESTRICTO = {"z_nueva": 3.0, "z_cronica": 2.5, "persistencia_min": 0.8, "min_pixeles": 6, "claro_aoi_min": 0.60,
             "historia_max_nueva": 0.10}
 FUENTE_S2 = "Copernicus Sentinel-2 L2A vía Earth Search (Element 84)"
 ETIQUETA = "Zona a revisar con cámara"
@@ -300,8 +302,19 @@ def main():
     log(f"píxeles urbanos {urbano.sum()}, analizables (sin parques/cultivo/agua OSM) {analizable.sum()}")
 
     # 3) leer escenas (paralelo)
+    if CFG.get("usar_landsat"):
+        try:
+            import extras
+            lit = extras.landsat_items(bbox, ini, hoy)
+            log(f"Landsat 8/9: {len(lit)} escenas candidatas")
+            items = sorted(items + lit, key=lambda i: i.datetime)
+        except Exception as e:
+            log("Landsat no disponible, sigo con Sentinel-2:", type(e).__name__)
     def proc(it):
         try:
+            if it.collection_id == "landsat-c2-l2":
+                import extras
+                return it, extras.indices_landsat(it, shp, tr, crs)
             return it, indices(it, bbox, shp)
         except Exception as e:  # escena ilegible: se registra y se omite
             return it, e
@@ -309,11 +322,13 @@ def main():
     with ThreadPoolExecutor(6) as ex:
         for it, r in ex.map(proc, items):
             d = it.datetime.date()
-            rec = {"id": it.id, "fecha": d.isoformat(), "tile": tile,
+            es_l = it.collection_id == "landsat-c2-l2"
+            rec = {"id": it.id, "fecha": d.isoformat(), "tile": tile, "sensor": it.properties.get("platform", "landsat") if es_l else "sentinel-2",
                    "nubes_tile_pct": round(it.properties.get("eo:cloud_cover", 0), 1),
-                   "miniatura": it.assets["thumbnail"].href if "thumbnail" in it.assets else None,
-                   "color_real_cog": it.assets["visual"].href if "visual" in it.assets else None,
-                   "stac": f"{CFG['stac']}/collections/{CFG['coleccion']}/items/{it.id}",
+                   "miniatura": None if es_l else (it.assets["thumbnail"].href if "thumbnail" in it.assets else None),
+                   "color_real_cog": None if es_l else (it.assets["visual"].href if "visual" in it.assets else None),
+                   "stac": (f"https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/{it.id}" if es_l
+                            else f"{CFG['stac']}/collections/{CFG['coleccion']}/items/{it.id}"),
                    "lluvia_mm_3d": lluvia_previa(serie, d, 3), "lluvia_mm_7d": lluvia_previa(serie, d, 7),
                    "lluvia_mm_dia": serie.get(d.isoformat(), {}).get("mm")}
             if isinstance(r, Exception):
@@ -340,8 +355,11 @@ def main():
         anual = float(np.median(list(med_urb.values())))   # como Pulso: mediana de TODAS las escenas despejadas del año
         for x in cand_s:
             x[0]["ndmi_mediana_ciudad"] = round(med_urb[id(x[0])], 4)
-            if med_urb[id(x[0])] > anual + CFG["delta_ndmi_lluvia"]:
-                x[0].update(uso="tras_lluvia", motivo="ciudad entera más húmeda que su mediana anual (> +0.04 NDMI): probable lluvia")
+            l7_ = x[0]["lluvia_mm_7d"]
+            # v1.1: solo cuenta como lluvia si además hubo > 1 mm en 7 días; sin lluvia el z por escena ya quita el cambio de temporada
+            # (el filtro solo-por-mediana descartaba las escenas de fines de noviembre y diciembre por el cambio estacional)
+            if med_urb[id(x[0])] > anual + CFG["delta_ndmi_lluvia"] and (l7_ is None or l7_ > 1.0):
+                x[0].update(uso="tras_lluvia", motivo="ciudad entera más húmeda que su mediana anual (> +0.04 NDMI) y con lluvia en 7 días: probable lluvia")
     secas = sorted([x for x in datos if x[0]["uso"] != "tras_lluvia"], key=lambda x: x[0]["fecha"])
     lluv = [x for x in datos if x[0]["uso"] == "tras_lluvia"]
     log(f"escenas útiles sin lluvia {len(secas)}, tras lluvia {len(lluv)}, omitidas {sum(e['uso']=='omitida' for e in escenas)}")
@@ -462,7 +480,7 @@ def main():
         {"version": 1, "ultima_escena": None, "contador": 0, "zonas": {}, "retiradas": {}}
     ultima = secas[-1][0]["fecha"] if secas else None
     nueva_pasada = ultima is not None and (est["ultima_escena"] is None or ultima > est["ultima_escena"])
-    usados = set()
+    usados = set(); ids_previos = set(est["zonas"])
     for f in sorted(feats, key=lambda f: (f["clase"] != "nueva", -f["score"])):
         best, bi = None, 0
         for zid, z in est["zonas"].items():
@@ -494,7 +512,7 @@ def main():
     for f in orden:
         alta = f["px"] >= 6 and f["dias"] >= 10                       # regla de prioridad de Pulso
         cerca_riego = f["dmas"] < 40; cerca_agua = f["dagua"] < 60
-        conf = "baja" if f["n"] <= 1 or cerca_riego else ("alta" if alta else "media")
+        conf = "baja" if f["n"] <= 1 or cerca_riego else ("alta" if (alta and f["n"] >= 3) else "media")
         if f["clase"] == "nueva":
             sa = f["seca_antes"] or {}
             exp = (f"Humedad nueva: pasó la prueba de «recién mojada» (seca en {100 - (sa.get('fraccion_humeda_previa') or 0)*100:.0f} % "
@@ -535,7 +553,11 @@ def main():
             "fecha": f"{f['desde']}/{f['hasta']}" if f["desde"] != f["hasta"] else f["hasta"],
             "fuente": f"{FUENTE_S2}, escenas {f['desde']} a {f['hasta']}; uso de suelo ESA WorldCover 2021; calles y máscaras © OpenStreetMap",
             "nota": nota, "etiqueta": ETIQUETA, "explicacion": exp, "confianza": conf,
-            "prioridad": "baja" if conf == "baja" else ("alta" if alta else "media"),
+            "prioridad": "baja" if conf == "baja" else ("alta" if conf == "alta" else "media"),
+            "lat": round(f["cen"].y, 6), "lon": round(f["cen"].x, 6), "primera_vez_visto": f["desde"], "ultima_vez_visto": f["hasta"],
+            "estado": "activa" if f["en_reciente"] else "seca-posible reparación",
+            "confirmacion": "confirmada en >= %d pasadas" % CFG["confirmar_pasadas"] if f["n"] >= CFG["confirmar_pasadas"] else "por confirmar (1 pasada)",
+            "sensores": sorted({x[0].get("sensor", "sentinel-2") for x in secas if f["desde"] <= x[0]["fecha"] <= f["hasta"]}),
             "pasadas": f["n"], "desde": f["desde"], "ultima_vista": f["hasta"], "dias_en_imagenes": f["dias"],
             "en_escena_reciente": f["en_reciente"], "prueba_recien_mojada": f["seca_antes"], "primera_deteccion": f["primera"], "corridas_motor": f["corridas"],
             "area_m2": f["area"], "pixeles": f["px"],
@@ -550,6 +572,17 @@ def main():
                        "últimos 45 días (mín. 2) y < 20 % de su historia; constante: z > 2 en >= 60 % de las escenas; "
                        "NDVI mediano < 0.35; >= 4 px de 20 m; sin parques/cultivo/agua OSM; escenas tras lluvia excluidas (método Pulso)")}})
         f["_p"] = out[-1]["properties"]
+    # Sentinel-1 (radar, sin nubes): cambio de VV en cada zona; solo apoyo, no cambia clase ni confianza
+    radar_meta = {"estado": "desactivado"}
+    if CFG.get("usar_radar") and out:
+        try:
+            import extras
+            rad, radar_meta = extras.radar_zonas([shape(o["geometry"]) for o in out], hoy)
+            for o, r_ in zip(out, rad):
+                o["properties"]["radar"] = r_
+        except Exception as e:
+            radar_meta = {"estado": f"error: {type(e).__name__}"}
+    log("radar Sentinel-1:", radar_meta.get("estado"), radar_meta.get("pasadas", [])[-3:])
     meta = {"generado": datetime.now(timezone.utc).isoformat(timespec="seconds"), "motor": VERSION,
             "fuente": FUENTE_S2, "area": "Gómez Palacio, Dgo. (municipio OSM ∩ recorte urbano; sin Torreón ni Lerdo)",
             "escenas_secas": [x[0]["fecha"] for x in secas], "tile": tile,
@@ -591,10 +624,45 @@ def main():
         if a not in idx.setdefault("archivos", []):
             idx["archivos"].append(a)
     escribir(ip, idx, indent=1)
+
+    # 7) Lerdo (área 2) y alertas de zonas nuevas desde la corrida anterior
+    alertas = []
+    for f in feats:
+        if f["id"] not in ids_previos:
+            p = f["_p"]
+            alertas.append({"area": "Gómez Palacio", "zona": p["id"], "tipo": "zona_nueva", "lat": p["lat"], "lon": p["lon"],
+                            "calle_cercana": p["calle_cercana"], "primera_vez_visto": p["primera_vez_visto"],
+                            "ultima_vez_visto": p["ultima_vez_visto"], "estado": p["estado"], "confirmacion": p["confirmacion"],
+                            "area_m2": p["area_m2"], "confianza": p["confianza"]})
+    if nueva_pasada:
+        for zid, z in est["zonas"].items():
+            if zid not in usados and z.get("sin_detectar") == 1:
+                alertas.append({"area": "Gómez Palacio", "zona": zid, "tipo": "zona_seca_posible_reparacion", "lat": z["cen"][1], "lon": z["cen"][0],
+                                "primera_vez_visto": z["primera_deteccion"], "ultima_vez_visto": z.get("ultima"), "estado": "seca-posible reparación"})
+    lerdo_meta = None
+    try:
+        import lerdo
+        _, al_l, lerdo_meta = lerdo.correr(sys.modules[__name__], hoy)
+        alertas += al_l
+    except Exception as e:  # Lerdo nunca debe tumbar la corrida de Gómez Palacio
+        log("Lerdo: error, se omite en esta corrida:", type(e).__name__, str(e)[:120])
+    ap_ = os.path.join(SALIDA, "alertas.json")
+    previo = json.load(open(ap_, encoding="utf-8")) if os.path.exists(ap_) else {"historial": []}
+    hist = previo.get("historial", [])
+    if previo.get("alertas") and previo.get("corrida") != hoy.isoformat():
+        hist = [dict(a, corrida=previo.get("corrida")) for a in previo["alertas"]] + hist
+    elif previo.get("corrida") == hoy.isoformat():   # segunda corrida el mismo día: no se pierden las alertas ya emitidas
+        claves = {(a["zona"], a["tipo"]) for a in alertas}
+        alertas = [a for a in previo.get("alertas", []) if (a["zona"], a["tipo"]) not in claves] + alertas
+    escribir(ap_, {"generado": datetime.now(timezone.utc).isoformat(timespec="seconds"), "motor": VERSION, "corrida": hoy.isoformat(),
+                   "ultima_escena_gp": ultima, "ultima_escena_lerdo": (lerdo_meta or {}).get("ultima_escena_usada"),
+                   "nota": "Zonas nuevas (o que dejaron de verse) desde la corrida anterior. Indicador satelital: no confirma fugas.",
+                   "alertas": alertas, "historial": hist[:100]}, indent=1)
+    log(f"alertas nuevas: {len(alertas)}")
     log(f"listo: {len(out)} zonas de humedad, {len(enchar[:300])} encharcamientos, {len(secas)} escenas secas")
 
     if not args.sin_png and secas:
-        vista_previa(secas[-1][0], bbox, out, args.png or os.path.join(AQUI, "estado", "vista_previa.png"), aoi)
+        vista_previa(next(x[0] for x in reversed(secas) if x[0].get('color_real_cog')), bbox, out, args.png or os.path.join(AQUI, "estado", "vista_previa.png"), aoi)
 
 
 def vista_previa(rec, bbox, feats, ruta, aoi):
