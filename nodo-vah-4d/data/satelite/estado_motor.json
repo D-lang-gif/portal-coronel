@@ -1,17 +1,17 @@
 {
- "version_motor": "1.0.0",
- "ultima_corrida": "2026-12-02T11:55:45+00:00",
+ "version_motor": "1.1.0",
+ "ultima_corrida": "2026-12-04T08:21:17+00:00",
  "tile": "MGRS-13RFJ",
- "escena_mas_reciente_usada": "2026-11-22",
- "escenas_consultadas": 57,
- "escenas_secas_usadas": 34,
- "escenas_tras_lluvia": 17,
- "zonas_humedad": 33,
- "encharcamientos": 6,
+ "escena_mas_reciente_usada": "2026-12-02",
+ "escenas_consultadas": 116,
+ "escenas_secas_usadas": 59,
+ "escenas_tras_lluvia": 30,
+ "zonas_humedad": 26,
+ "encharcamientos": 7,
  "zonas_por_confianza": {
   "alta": 6,
-  "media": 14,
-  "baja": 13
+  "media": 9,
+  "baja": 11
  },
  "zonas_retiradas_historico": 0,
  "parametros": {
@@ -36,8 +36,8 @@
    5
   ],
   "ventana_dias": 365,
-  "nubes_tile_max": 40,
-  "claro_aoi_min": 0.7,
+  "nubes_tile_max": 90,
+  "claro_aoi_min": 0.35,
   "scl_validos": [
    4,
    5,
@@ -52,6 +52,9 @@
   "lluvia_3d_max": 2.0,
   "lluvia_7d_max": 5.0,
   "persistencia_min": 0.6,
+  "confirmar_pasadas": 2,
+  "usar_landsat": true,
+  "usar_radar": true,
   "ndvi_max": 0.35,
   "min_pixeles": 4,
   "buffer_mascara_m": 20,
