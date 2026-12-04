@@ -47,11 +47,15 @@ export function initSatelite(ctx) {
 
   root.innerHTML = `
     <h3>Zonas para revisar primero (satelital)</h3>
-    <p class="nota tiny">Listado del motor satelital automático (25 zonas). GP-001 está fusionado con GP-H006. Cada una es una <b>zona a revisar con cámara</b>; no se afirma que sea una fuga. No se mezclan aquí las 16 manchas de temporada seca de Pulso ni zonas SH.</p>
+    <p class="nota tiny">Listado del motor satelital automático de Gómez Palacio. GP-001 está fusionado con GP-H006. Cada una es una <b>zona a revisar con cámara</b>; no se afirma que sea una fuga. No se mezclan aquí las 16 manchas de temporada seca de Pulso ni zonas SH.</p>
     <div id="sat-zonas" class="sat-lista"><p class="nota">Sin datos cargados</p></div>
     <div class="sat-acciones"><button type="button" class="btn mini" id="sat-export-geo">Exportar zonas (GeoJSON)</button>
       <button type="button" class="btn mini" id="sat-export-csv">Exportar zonas (CSV)</button></div>
     <div id="sat-foto" class="sat-foto" hidden></div>
+    <h3>Alertas del motor (zonas nuevas desde la corrida anterior)</h3>
+    <div id="sat-alertas" class="sat-lista"><p class="nota tiny">Cargando…</p></div>
+    <h3>Lerdo · canal Santa Rosa–Tlahualilo (±500 m del punto estimado de la fuga)</h3>
+    <div id="sat-lerdo" class="sat-lista"><p class="nota tiny">Cargando…</p></div>
     <h3>Escenas de Sentinel-2</h3>
     <p class="nota tiny">Consulta pública a Element84 Earth Search (colección <code>sentinel-2-l2a</code>), sin clave, sobre el recuadro de Gómez Palacio. Nubosidad baja primero.</p>
     <div class="sat-acciones"><button type="button" class="btn mini oro" id="sat-buscar">Buscar escenas recientes</button></div>
@@ -62,6 +66,31 @@ export function initSatelite(ctx) {
   $("#sat-export-csv").addEventListener("click", () => exportar("csv"));
 
   cargarZonas();
+  cargarExtra();
+
+  const esc = (v) => String(v ?? "—").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const mapsLink = (lat, lon) => `<a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" rel="noopener">${lat}, ${lon}</a>`;
+  /* Alertas (alertas.json) y zona de Lerdo (zonas_humedad_lerdo.geojson): solo lista con coordenadas; aislado de las zonas 3D de Gómez Palacio. */
+  async function cargarExtra() {
+    const ba = document.getElementById("sat-alertas"), bl = document.getElementById("sat-lerdo");
+    try {
+      const a = await fetch(DATA + "alertas.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null);
+      const al = (a && a.alertas) || [];
+      ba.innerHTML = al.length ? `<p class="nota tiny">Corrida ${esc(a.corrida)} · última escena GP ${esc(a.ultima_escena_gp)} · Lerdo ${esc(a.ultima_escena_lerdo)}. Indicador satelital: no confirma fugas.</p>` +
+        al.map((x) => `<div class="sat-item hum"><b>${esc(x.zona)}</b> · ${esc(x.area)} · ${x.tipo === "zona_nueva" ? "zona nueva" : "dejó de verse (seca, posible reparación)"}
+          <small>${mapsLink(x.lat, x.lon)} · ${esc(x.calle_cercana || "calle sin dato")} · visto ${esc(x.primera_vez_visto)} a ${esc(x.ultima_vez_visto)} · ${esc(x.estado)}${x.confirmacion ? " · " + esc(x.confirmacion) : ""}</small></div>`).join("")
+        : `<p class="nota tiny">Sin zonas nuevas en la última corrida.</p>`;
+    } catch (e) { ba.innerHTML = `<p class="nota tiny">Sin alertas cargadas.</p>`; }
+    try {
+      const l = await fetch(DATA + "zonas_humedad_lerdo.geojson", { cache: "no-store" }).then((r) => r.ok ? r.json() : null);
+      const fs = (l && l.features) || [];
+      bl.innerHTML = `<p class="nota tiny">Última escena usada: ${esc(l?.metadata?.ultima_escena_usada)}. El punto de la fuga de Conagua (2026-12-02) no tiene coordenadas públicas; 25.5588, -103.5462 es una estimación. En esta zona el riego agrícola también moja el suelo.</p>` +
+        (fs.length ? fs.map((f) => { const p = f.properties || {};
+          return `<div class="sat-item hum"><b>${esc(p.id)}</b> · ${esc(p.estado)} · ${esc(p.area_m2)} m²
+            <small>${mapsLink(p.lat, p.lon)} · ${esc(p.calle_cercana)} · visto ${esc(p.primera_vez_visto)} a ${esc(p.ultima_vez_visto)} · a ${esc(p.dist_punto_fuga_conagua_m)} m del punto estimado · ${esc(p.confirmacion)}</small></div>`; }).join("")
+          : `<p class="nota tiny">Sin zonas a revisar en Lerdo.</p>`);
+    } catch (e) { bl.innerHTML = `<p class="nota tiny">Sin datos de Lerdo cargados.</p>`; }
+  }
 
   async function cargarZonas() {
     const box = document.getElementById("sat-zonas");
