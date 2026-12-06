@@ -1,11 +1,87 @@
 {
- "generado": "2026-12-04T08:26:15+00:00",
+ "generado": "2026-12-06T21:26:30+00:00",
  "motor": "1.1.0",
- "corrida": "2026-12-04",
- "ultima_escena_gp": "2026-12-02",
- "ultima_escena_lerdo": "2026-12-02",
+ "corrida": "2026-12-06",
+ "ultima_escena_gp": "2026-12-04",
+ "ultima_escena_lerdo": "2026-12-04",
  "nota": "Zonas nuevas (o que dejaron de verse) desde la corrida anterior. Indicador satelital: no confirma fugas.",
  "alertas": [
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H002",
+   "tipo": "zona_seca_posible_reparacion",
+   "lat": 25.575918,
+   "lon": -103.528742,
+   "primera_vez_visto": "2026-10-25",
+   "ultima_vez_visto": "2026-11-07",
+   "estado": "seca-posible reparación"
+  },
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H004",
+   "tipo": "zona_seca_posible_reparacion",
+   "lat": 25.598161,
+   "lon": -103.518613,
+   "primera_vez_visto": "2026-10-25",
+   "ultima_vez_visto": "2026-11-22",
+   "estado": "seca-posible reparación"
+  },
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H025",
+   "tipo": "zona_seca_posible_reparacion",
+   "lat": 25.586569,
+   "lon": -103.522522,
+   "primera_vez_visto": "2026-10-13",
+   "ultima_vez_visto": "2026-10-27",
+   "estado": "seca-posible reparación"
+  },
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H031",
+   "tipo": "zona_seca_posible_reparacion",
+   "lat": 25.603862,
+   "lon": -103.515426,
+   "primera_vez_visto": "2026-10-27",
+   "ultima_vez_visto": "2026-11-22",
+   "estado": "seca-posible reparación"
+  },
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H035",
+   "tipo": "zona_seca_posible_reparacion",
+   "lat": 25.621673,
+   "lon": -103.465394,
+   "primera_vez_visto": "2026-10-27",
+   "ultima_vez_visto": "2026-12-02",
+   "estado": "seca-posible reparación"
+  },
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H037",
+   "tipo": "zona_seca_posible_reparacion",
+   "lat": 25.600008,
+   "lon": -103.536163,
+   "primera_vez_visto": "2026-10-25",
+   "ultima_vez_visto": "2026-12-02",
+   "estado": "seca-posible reparación"
+  },
+  {
+   "area": "Lerdo",
+   "zona": "LER-H009",
+   "tipo": "zona_nueva",
+   "lat": 25.569632,
+   "lon": -103.551554,
+   "calle_cercana": "Autopista de Peaje Durango-Gómez Palacio",
+   "primera_vez_visto": "2026-12-02",
+   "ultima_vez_visto": "2026-12-04",
+   "estado": "activa",
+   "confirmacion": "confirmada en ≥ 2 pasadas",
+   "area_m2": 8400,
+   "confianza": "media"
+  }
+ ],
+ "historial": [
   {
    "area": "Gómez Palacio",
    "zona": "GP-H037",
@@ -18,7 +94,8 @@
    "estado": "activa",
    "confirmacion": "confirmada en >= 2 pasadas",
    "area_m2": 1600,
-   "confianza": "media"
+   "confianza": "media",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Gómez Palacio",
@@ -28,7 +105,8 @@
    "lon": -103.486439,
    "primera_vez_visto": "2025-12-12",
    "ultima_vez_visto": "2026-11-22",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Gómez Palacio",
@@ -38,7 +116,8 @@
    "lon": -103.508994,
    "primera_vez_visto": "2025-11-19",
    "ultima_vez_visto": "2026-11-22",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Gómez Palacio",
@@ -48,7 +127,8 @@
    "lon": -103.473542,
    "primera_vez_visto": "2025-12-17",
    "ultima_vez_visto": "2026-10-13",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Gómez Palacio",
@@ -58,7 +138,8 @@
    "lon": -103.457387,
    "primera_vez_visto": "2026-04-26",
    "ultima_vez_visto": "2026-10-13",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Gómez Palacio",
@@ -68,7 +149,8 @@
    "lon": -103.51254,
    "primera_vez_visto": "2026-02-20",
    "ultima_vez_visto": "2026-10-13",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Gómez Palacio",
@@ -78,7 +160,8 @@
    "lon": -103.492615,
    "primera_vez_visto": "2026-10-25",
    "ultima_vez_visto": "2026-11-07",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Gómez Palacio",
@@ -88,7 +171,8 @@
    "lon": -103.486491,
    "primera_vez_visto": "2026-11-07",
    "ultima_vez_visto": "2026-11-22",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Gómez Palacio",
@@ -98,7 +182,8 @@
    "lon": -103.510783,
    "primera_vez_visto": "2026-10-25",
    "ultima_vez_visto": "2026-11-22",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Gómez Palacio",
@@ -108,7 +193,8 @@
    "lon": -103.503039,
    "primera_vez_visto": "2026-10-25",
    "ultima_vez_visto": "2026-11-22",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Lerdo",
@@ -122,7 +208,8 @@
    "estado": "activa",
    "confirmacion": "confirmada en ≥ 2 pasadas",
    "area_m2": 17600,
-   "confianza": "media"
+   "confianza": "media",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Lerdo",
@@ -136,7 +223,8 @@
    "estado": "activa",
    "confirmacion": "confirmada en ≥ 2 pasadas",
    "area_m2": 8800,
-   "confianza": "media"
+   "confianza": "media",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Lerdo",
@@ -150,7 +238,8 @@
    "estado": "activa",
    "confirmacion": "confirmada en ≥ 2 pasadas",
    "area_m2": 6800,
-   "confianza": "media"
+   "confianza": "media",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Lerdo",
@@ -164,7 +253,8 @@
    "estado": "activa",
    "confirmacion": "confirmada en ≥ 2 pasadas",
    "area_m2": 3200,
-   "confianza": "media"
+   "confianza": "media",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Lerdo",
@@ -178,7 +268,8 @@
    "estado": "activa",
    "confirmacion": "confirmada en ≥ 2 pasadas",
    "area_m2": 2000,
-   "confianza": "media"
+   "confianza": "media",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Lerdo",
@@ -192,7 +283,8 @@
    "estado": "activa",
    "confirmacion": "confirmada en ≥ 2 pasadas",
    "area_m2": 2000,
-   "confianza": "media"
+   "confianza": "media",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Lerdo",
@@ -206,7 +298,8 @@
    "estado": "activa",
    "confirmacion": "confirmada en ≥ 2 pasadas",
    "area_m2": 2000,
-   "confianza": "media"
+   "confianza": "media",
+   "corrida": "2026-12-04"
   },
   {
    "area": "Lerdo",
@@ -220,8 +313,8 @@
    "estado": "activa",
    "confirmacion": "confirmada en ≥ 2 pasadas",
    "area_m2": 2000,
-   "confianza": "media"
+   "confianza": "media",
+   "corrida": "2026-12-04"
   }
- ],
- "historial": []
+ ]
 }

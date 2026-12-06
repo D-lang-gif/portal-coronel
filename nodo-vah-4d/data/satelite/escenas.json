@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-04T08:21:17+00:00",
+"generado": "2026-12-06T21:25:33+00:00",
 "tile": "MGRS-13RFJ",
 "criterios": {
 "nubes_tile_max": 90,
@@ -1930,6 +1930,23 @@
 "claro_aoi_pct": 100.0,
 "uso": "seca",
 "ndmi_mediana_ciudad": -0.015,
+"rol": "reciente"
+},
+{
+"id": "S2A_13RFJ_20261204_0_L2A",
+"fecha": "2026-12-04",
+"tile": "MGRS-13RFJ",
+"sensor": "sentinel-2",
+"nubes_tile_pct": 0.0,
+"miniatura": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/R/FJ/2026/12/S2A_13RFJ_20261204_0_L2A/preview.jpg",
+"color_real_cog": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/R/FJ/2026/12/S2A_13RFJ_20261204_0_L2A/TCI.tif",
+"stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_13RFJ_20261204_0_L2A",
+"lluvia_mm_3d": 0.0,
+"lluvia_mm_7d": 0.0,
+"lluvia_mm_dia": 0.0,
+"claro_aoi_pct": 100.0,
+"uso": "seca",
+"ndmi_mediana_ciudad": -0.0089,
 "rol": "reciente"
 }
 ]

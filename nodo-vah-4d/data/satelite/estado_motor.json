@@ -1,19 +1,19 @@
 {
  "version_motor": "1.1.0",
- "ultima_corrida": "2026-12-04T08:21:17+00:00",
+ "ultima_corrida": "2026-12-06T21:25:33+00:00",
  "tile": "MGRS-13RFJ",
- "escena_mas_reciente_usada": "2026-12-02",
- "escenas_consultadas": 116,
- "escenas_secas_usadas": 59,
+ "escena_mas_reciente_usada": "2026-12-04",
+ "escenas_consultadas": 117,
+ "escenas_secas_usadas": 60,
  "escenas_tras_lluvia": 30,
- "zonas_humedad": 26,
+ "zonas_humedad": 21,
  "encharcamientos": 7,
  "zonas_por_confianza": {
-  "alta": 6,
-  "media": 9,
-  "baja": 11
+  "alta": 5,
+  "media": 6,
+  "baja": 10
  },
- "zonas_retiradas_historico": 0,
+ "zonas_retiradas_historico": 2,
  "parametros": {
   "coleccion": "sentinel-2-l2a",
   "bbox": [
