@@ -1,11 +1,65 @@
 {
- "generado": "2026-12-06T21:26:30+00:00",
+ "generado": "2026-12-12T06:41:51+00:00",
  "motor": "1.1.0",
- "corrida": "2026-12-06",
- "ultima_escena_gp": "2026-12-04",
- "ultima_escena_lerdo": "2026-12-04",
+ "corrida": "2026-12-12",
+ "ultima_escena_gp": "2026-12-07",
+ "ultima_escena_lerdo": null,
  "nota": "Zonas nuevas (o que dejaron de verse) desde la corrida anterior. Indicador satelital: no confirma fugas.",
  "alertas": [
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H038",
+   "tipo": "zona_nueva",
+   "lat": 25.604701,
+   "lon": -103.482836,
+   "calle_cercana": "Calle Castillo Arenas de San Pedro",
+   "primera_vez_visto": "2026-10-27",
+   "ultima_vez_visto": "2026-12-07",
+   "estado": "activa",
+   "confirmacion": "confirmada en >= 2 pasadas",
+   "area_m2": 1600,
+   "confianza": "baja"
+  },
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H039",
+   "tipo": "zona_nueva",
+   "lat": 25.601188,
+   "lon": -103.488008,
+   "calle_cercana": "Calle Hernando de Soto",
+   "primera_vez_visto": "2026-11-07",
+   "ultima_vez_visto": "2026-12-07",
+   "estado": "activa",
+   "confirmacion": "confirmada en >= 2 pasadas",
+   "area_m2": 1600,
+   "confianza": "media"
+  },
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H040",
+   "tipo": "zona_nueva",
+   "lat": 25.596095,
+   "lon": -103.506342,
+   "calle_cercana": "Carretera Jiménez-Torreón",
+   "primera_vez_visto": "2026-11-07",
+   "ultima_vez_visto": "2026-12-04",
+   "estado": "activa",
+   "confirmacion": "confirmada en >= 2 pasadas",
+   "area_m2": 1600,
+   "confianza": "media"
+  },
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H016",
+   "tipo": "zona_seca_posible_reparacion",
+   "lat": 25.552555,
+   "lon": -103.486479,
+   "primera_vez_visto": "2025-12-12",
+   "ultima_vez_visto": "2026-12-04",
+   "estado": "seca-posible reparación"
+  }
+ ],
+ "historial": [
   {
    "area": "Gómez Palacio",
    "zona": "GP-H002",
@@ -14,7 +68,8 @@
    "lon": -103.528742,
    "primera_vez_visto": "2026-10-25",
    "ultima_vez_visto": "2026-11-07",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-06"
   },
   {
    "area": "Gómez Palacio",
@@ -24,7 +79,8 @@
    "lon": -103.518613,
    "primera_vez_visto": "2026-10-25",
    "ultima_vez_visto": "2026-11-22",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-06"
   },
   {
    "area": "Gómez Palacio",
@@ -34,7 +90,8 @@
    "lon": -103.522522,
    "primera_vez_visto": "2026-10-13",
    "ultima_vez_visto": "2026-10-27",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-06"
   },
   {
    "area": "Gómez Palacio",
@@ -44,7 +101,8 @@
    "lon": -103.515426,
    "primera_vez_visto": "2026-10-27",
    "ultima_vez_visto": "2026-11-22",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-06"
   },
   {
    "area": "Gómez Palacio",
@@ -54,7 +112,8 @@
    "lon": -103.465394,
    "primera_vez_visto": "2026-10-27",
    "ultima_vez_visto": "2026-12-02",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-06"
   },
   {
    "area": "Gómez Palacio",
@@ -64,7 +123,8 @@
    "lon": -103.536163,
    "primera_vez_visto": "2026-10-25",
    "ultima_vez_visto": "2026-12-02",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-06"
   },
   {
    "area": "Lerdo",
@@ -78,10 +138,9 @@
    "estado": "activa",
    "confirmacion": "confirmada en ≥ 2 pasadas",
    "area_m2": 8400,
-   "confianza": "media"
-  }
- ],
- "historial": [
+   "confianza": "media",
+   "corrida": "2026-12-06"
+  },
   {
    "area": "Gómez Palacio",
    "zona": "GP-H037",
