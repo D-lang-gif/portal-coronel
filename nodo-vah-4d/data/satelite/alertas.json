@@ -1,11 +1,53 @@
 {
- "generado": "2026-12-12T06:41:51+00:00",
+ "generado": "2026-12-16T21:54:10+00:00",
  "motor": "1.1.0",
- "corrida": "2026-12-12",
- "ultima_escena_gp": "2026-12-07",
+ "corrida": "2026-12-16",
+ "ultima_escena_gp": "2026-12-12",
  "ultima_escena_lerdo": null,
  "nota": "Zonas nuevas (o que dejaron de verse) desde la corrida anterior. Indicador satelital: no confirma fugas.",
  "alertas": [
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H004",
+   "tipo": "zona_seca_posible_reparacion",
+   "lat": 25.598161,
+   "lon": -103.518613,
+   "primera_vez_visto": "2026-10-25",
+   "ultima_vez_visto": "2026-11-22",
+   "estado": "seca-posible reparación"
+  },
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H031",
+   "tipo": "zona_seca_posible_reparacion",
+   "lat": 25.603862,
+   "lon": -103.515426,
+   "primera_vez_visto": "2026-10-27",
+   "ultima_vez_visto": "2026-11-22",
+   "estado": "seca-posible reparación"
+  },
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H035",
+   "tipo": "zona_seca_posible_reparacion",
+   "lat": 25.621673,
+   "lon": -103.465394,
+   "primera_vez_visto": "2026-10-27",
+   "ultima_vez_visto": "2026-12-07",
+   "estado": "seca-posible reparación"
+  },
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H040",
+   "tipo": "zona_seca_posible_reparacion",
+   "lat": 25.596095,
+   "lon": -103.506342,
+   "primera_vez_visto": "2026-11-07",
+   "ultima_vez_visto": "2026-12-04",
+   "estado": "seca-posible reparación"
+  }
+ ],
+ "historial": [
   {
    "area": "Gómez Palacio",
    "zona": "GP-H038",
@@ -18,7 +60,8 @@
    "estado": "activa",
    "confirmacion": "confirmada en >= 2 pasadas",
    "area_m2": 1600,
-   "confianza": "baja"
+   "confianza": "baja",
+   "corrida": "2026-12-12"
   },
   {
    "area": "Gómez Palacio",
@@ -32,7 +75,8 @@
    "estado": "activa",
    "confirmacion": "confirmada en >= 2 pasadas",
    "area_m2": 1600,
-   "confianza": "media"
+   "confianza": "media",
+   "corrida": "2026-12-12"
   },
   {
    "area": "Gómez Palacio",
@@ -46,7 +90,8 @@
    "estado": "activa",
    "confirmacion": "confirmada en >= 2 pasadas",
    "area_m2": 1600,
-   "confianza": "media"
+   "confianza": "media",
+   "corrida": "2026-12-12"
   },
   {
    "area": "Gómez Palacio",
@@ -56,10 +101,9 @@
    "lon": -103.486479,
    "primera_vez_visto": "2025-12-12",
    "ultima_vez_visto": "2026-12-04",
-   "estado": "seca-posible reparación"
-  }
- ],
- "historial": [
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-12"
+  },
   {
    "area": "Gómez Palacio",
    "zona": "GP-H002",
