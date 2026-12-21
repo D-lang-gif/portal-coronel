@@ -1,11 +1,33 @@
 {
- "generado": "2026-12-16T21:54:10+00:00",
+ "generado": "2026-12-21T21:47:49+00:00",
  "motor": "1.1.0",
- "corrida": "2026-12-16",
- "ultima_escena_gp": "2026-12-12",
+ "corrida": "2026-12-21",
+ "ultima_escena_gp": "2026-12-17",
  "ultima_escena_lerdo": null,
  "nota": "Zonas nuevas (o que dejaron de verse) desde la corrida anterior. Indicador satelital: no confirma fugas.",
  "alertas": [
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H003",
+   "tipo": "zona_seca_posible_reparacion",
+   "lat": 25.62374,
+   "lon": -103.499226,
+   "primera_vez_visto": "2026-10-25",
+   "ultima_vez_visto": "2026-12-07",
+   "estado": "seca-posible reparación"
+  },
+  {
+   "area": "Gómez Palacio",
+   "zona": "GP-H034",
+   "tipo": "zona_seca_posible_reparacion",
+   "lat": 25.614045,
+   "lon": -103.480209,
+   "primera_vez_visto": "2026-10-27",
+   "ultima_vez_visto": "2026-12-02",
+   "estado": "seca-posible reparación"
+  }
+ ],
+ "historial": [
   {
    "area": "Gómez Palacio",
    "zona": "GP-H004",
@@ -14,7 +36,8 @@
    "lon": -103.518613,
    "primera_vez_visto": "2026-10-25",
    "ultima_vez_visto": "2026-11-22",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-16"
   },
   {
    "area": "Gómez Palacio",
@@ -24,7 +47,8 @@
    "lon": -103.515426,
    "primera_vez_visto": "2026-10-27",
    "ultima_vez_visto": "2026-11-22",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-16"
   },
   {
    "area": "Gómez Palacio",
@@ -34,7 +58,8 @@
    "lon": -103.465394,
    "primera_vez_visto": "2026-10-27",
    "ultima_vez_visto": "2026-12-07",
-   "estado": "seca-posible reparación"
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-16"
   },
   {
    "area": "Gómez Palacio",
@@ -44,10 +69,9 @@
    "lon": -103.506342,
    "primera_vez_visto": "2026-11-07",
    "ultima_vez_visto": "2026-12-04",
-   "estado": "seca-posible reparación"
-  }
- ],
- "historial": [
+   "estado": "seca-posible reparación",
+   "corrida": "2026-12-16"
+  },
   {
    "area": "Gómez Palacio",
    "zona": "GP-H038",

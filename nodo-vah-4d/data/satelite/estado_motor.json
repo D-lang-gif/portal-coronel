@@ -1,17 +1,17 @@
 {
  "version_motor": "1.1.0",
- "ultima_corrida": "2026-12-16T21:53:08+00:00",
+ "ultima_corrida": "2026-12-21T21:46:46+00:00",
  "tile": "MGRS-13RFJ",
- "escena_mas_reciente_usada": "2026-12-12",
- "escenas_consultadas": 117,
+ "escena_mas_reciente_usada": "2026-12-17",
+ "escenas_consultadas": 116,
  "escenas_secas_usadas": 61,
  "escenas_tras_lluvia": 29,
- "zonas_humedad": 22,
+ "zonas_humedad": 21,
  "encharcamientos": 1,
  "zonas_por_confianza": {
   "alta": 4,
   "media": 6,
-  "baja": 12
+  "baja": 11
  },
  "zonas_retiradas_historico": 13,
  "parametros": {

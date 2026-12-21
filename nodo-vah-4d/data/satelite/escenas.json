@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-16T21:53:08+00:00",
+"generado": "2026-12-21T21:46:46+00:00",
 "tile": "MGRS-13RFJ",
 "criterios": {
 "nubes_tile_max": 90,
@@ -17,39 +17,6 @@
 },
 "lluvia_fuente": "Open-Meteo (ERA5/ERA5-Land reanálisis; días recientes con modelo), punto 25.56,-103.50",
 "escenas": [
-{
-"id": "S2C_13RFJ_20251217_0_L2A",
-"fecha": "2025-12-17",
-"tile": "MGRS-13RFJ",
-"sensor": "sentinel-2",
-"nubes_tile_pct": 0.4,
-"miniatura": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/R/FJ/2025/12/S2C_13RFJ_20251217_0_L2A/preview.jpg",
-"color_real_cog": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/R/FJ/2025/12/S2C_13RFJ_20251217_0_L2A/TCI.tif",
-"stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_13RFJ_20251217_0_L2A",
-"lluvia_mm_3d": 0.0,
-"lluvia_mm_7d": 0.0,
-"lluvia_mm_dia": 0.0,
-"claro_aoi_pct": 100.0,
-"uso": "seca",
-"ndmi_mediana_ciudad": -0.0351,
-"rol": "historia"
-},
-{
-"id": "LC09_L2SP_030042_20251219_02_T1",
-"fecha": "2025-12-19",
-"tile": "MGRS-13RFJ",
-"sensor": "landsat-9",
-"nubes_tile_pct": 0.3,
-"miniatura": null,
-"color_real_cog": null,
-"stac": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC09_L2SP_030042_20251219_02_T1",
-"lluvia_mm_3d": 0.0,
-"lluvia_mm_7d": 0.0,
-"lluvia_mm_dia": 0.0,
-"claro_aoi_pct": 17.7,
-"uso": "omitida",
-"motivo": "nubes/sombras sobre la ciudad"
-},
 {
 "id": "S2B_13RFJ_20251222_1_L2A",
 "fecha": "2025-12-22",
@@ -1948,6 +1915,23 @@
 "claro_aoi_pct": 100.0,
 "uso": "seca",
 "ndmi_mediana_ciudad": -0.0164,
+"rol": "reciente"
+},
+{
+"id": "S2B_13RFJ_20261217_0_L2A",
+"fecha": "2026-12-17",
+"tile": "MGRS-13RFJ",
+"sensor": "sentinel-2",
+"nubes_tile_pct": 1.5,
+"miniatura": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/R/FJ/2026/12/S2B_13RFJ_20261217_0_L2A/preview.jpg",
+"color_real_cog": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/13/R/FJ/2026/12/S2B_13RFJ_20261217_0_L2A/TCI.tif",
+"stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_13RFJ_20261217_0_L2A",
+"lluvia_mm_3d": 0.0,
+"lluvia_mm_7d": 0.0,
+"lluvia_mm_dia": 0.0,
+"claro_aoi_pct": 100.0,
+"uso": "seca",
+"ndmi_mediana_ciudad": -0.0195,
 "rol": "reciente"
 }
 ]
